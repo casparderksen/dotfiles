@@ -124,9 +124,10 @@ install_claude_skill mattpocock/skills handoff
 install_claude_skill mattpocock/skills teach
 
 install_claude_skill casparderksen/skills adr-writer
+install_claude_skill casparderksen/skills adr-for-agents
 install_claude_skill casparderksen/skills java
-install_claude_skill casparderksen/skills maven
 install_claude_skill casparderksen/skills java-code-review
+install_claude_skill casparderksen/skills maven
 install_claude_skill casparderksen/skills refactor-claude-md
 
 # ── List installed plugins ────────────────────────────────────────────────────
