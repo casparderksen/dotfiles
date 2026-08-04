@@ -29,7 +29,8 @@
       "WebFetch(domain:raw.githubusercontent.com)",
       "WebFetch(domain:maven.org)",
       "WebFetch(domain:linkml.io)",
-      "Skill(*)"
+      "Skill(*)",
+      "Edit(~/.claude/memory/*)"
     ],
     "deny": [
       "Bash(mvn deploy)",
@@ -155,5 +156,6 @@
   "effortLevel": "medium",
   "tui": "fullscreen",
   "showThinkingSummaries": true,
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "model": "haiku"
 }
