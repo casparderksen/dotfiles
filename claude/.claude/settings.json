@@ -67,6 +67,7 @@
     ],
     "defaultMode": "auto"
   },
+  "model": "sonnet",
   "hooks": {
     "Notification": [
       {
@@ -141,7 +142,9 @@
         "/tmp",
         "~/.m2/repository",
         "~/.eclipse",
-        "**/.git/**"
+        "**/.git/**",
+        "**/.git/worktrees/**",
+        "**/.claude/worktrees/**"
       ],
       "denyWrite": [
         "./.env"
@@ -156,6 +159,5 @@
   "effortLevel": "medium",
   "tui": "fullscreen",
   "showThinkingSummaries": true,
-  "editorMode": "vim",
-  "model": "haiku"
+  "editorMode": "vim"
 }
