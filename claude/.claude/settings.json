@@ -34,14 +34,17 @@
     ],
     "deny": [
       "Bash(mvn deploy)",
-      "Bash(git push *)",
+      "Bash(git clean:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
       "Bash(sudo:*)",
       "Bash(su:*)",
       "Bash(curl:*)",
       "Bash(wget:*)",
       "Bash(ssh:*)",
-      "Bash(rm -rf:*)",
-      "Bash(rm -fr:*)",
+      "Bash(rm -r:*)",
+      "Bash(rm -R:*)",
+      "Bash(rm --recursive:*)",
       "Read(**/.env)",
       "Read(**/.envrc)",
       "Read(**/credentials.json)",
@@ -142,9 +145,9 @@
         "/tmp",
         "~/.m2/repository",
         "~/.eclipse",
-        "**/.git/**",
-        "**/.git/worktrees/**",
-        "**/.claude/worktrees/**"
+        "~/projects/**/.git/**",
+        "~/projects/**/.git/worktrees/**",
+        "~/projects/**/.claude/worktrees/**"
       ],
       "denyWrite": [
         "./.env"
@@ -157,6 +160,14 @@
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "showThinkingSummaries": true,
   "editorMode": "vim"

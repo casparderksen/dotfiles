@@ -3,6 +3,15 @@
   "lines": [
     [
       {
+        "id": "9a522d54-2860-4c7b-83a6-4c92c5426388",
+        "type": "context-bar",
+        "color": "brightCyan"
+      },
+      {
+        "id": "39aa9852-a5f3-4dd1-8fbc-9f0209528791",
+        "type": "separator"
+      },
+      {
         "id": "ddb333a6-b033-474b-8148-944822468b0b",
         "type": "git-branch"
       },
@@ -14,15 +23,6 @@
       {
         "id": "d2c7ee86-98bc-4990-92da-c9f9ef0766ac",
         "type": "git-changes"
-      },
-      {
-        "id": "39aa9852-a5f3-4dd1-8fbc-9f0209528791",
-        "type": "separator"
-      },
-      {
-        "id": "9a522d54-2860-4c7b-83a6-4c92c5426388",
-        "type": "context-bar",
-        "color": "brightCyan"
       }
     ],
     [
@@ -80,6 +80,8 @@
   "colorLevel": 2,
   "inheritSeparatorColors": false,
   "globalBold": false,
+  "gitCacheTtlSeconds": 5,
+  "minimalistMode": false,
   "powerline": {
     "enabled": false,
     "separators": [
@@ -90,6 +92,7 @@
     ],
     "startCaps": [],
     "endCaps": [],
-    "autoAlign": false
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
   }
 }

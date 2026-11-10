@@ -36,3 +36,5 @@ replay_pid*
 .claude/.credentials.json
 .claude/settings.local.json
 *.anthropic-key
+
+**/.claude/.cc-writes/
