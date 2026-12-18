@@ -121,12 +121,21 @@ install_claude_skill mattpocock/skills grilling
 install_claude_skill mattpocock/skills handoff
 install_claude_skill mattpocock/skills teach
 
-install_claude_skill casparderksen/skills adr-writer
+install_claude_skill casparderksen/skills living-docs
+install_claude_skill casparderksen/skills claude-md
+install_claude_skill casparderksen/skills requirements
+install_claude_skill casparderksen/skills glossary
 install_claude_skill casparderksen/skills adr-for-agents
+install_claude_skill casparderksen/skills adr-for-humans
+install_claude_skill casparderksen/skills software-design
+install_claude_skill casparderksen/skills hex-architecture
+install_claude_skill casparderksen/skills hex-architecture-review
+install_claude_skill casparderksen/skills repo-docs
+install_claude_skill casparderksen/skills user-docs
 install_claude_skill casparderksen/skills java
-install_claude_skill casparderksen/skills java-code-review
+install_claude_skill casparderksen/skills java-code-quality-review
 install_claude_skill casparderksen/skills maven
-install_claude_skill casparderksen/skills refactor-claude-md
+
 
 # ── List installed plugins ────────────────────────────────────────────────────
 
