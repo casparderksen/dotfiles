@@ -116,10 +116,8 @@ install_claude_skill() {
   fi
 }
 
-install_claude_skill mattpocock/skills domain-modeling
 install_claude_skill mattpocock/skills grill-me
 install_claude_skill mattpocock/skills grilling
-install_claude_skill mattpocock/skills grill-with-docs
 install_claude_skill mattpocock/skills handoff
 install_claude_skill mattpocock/skills teach
 
