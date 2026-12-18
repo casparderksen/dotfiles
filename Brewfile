@@ -25,6 +25,7 @@ brew "ripgrep"                          # Search tool like grep and The Silver S
 brew "starship"                         # Cross-shell prompt for astronauts
 brew "stow"                             # Organize software neatly under a single directory tree
 brew "tlrc"                             # Official tldr client written in Rust
+brew "tmux"                             # Terminal multiplexer
 brew "wget"                             # Internet file retriever
 brew "yq"                               # YAML processing
 brew "ollama"                           # Create, run, and share large language models (LLMs)
