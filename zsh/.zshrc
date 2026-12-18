@@ -15,6 +15,7 @@ eval "$(mise activate zsh)"
 source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # Smarter navigation
+bindkey -e                  # Emacs key bindings (Ctrl-A/E), also when EDITOR=vi is inherited (tmux)
 eval "$(zoxide init zsh)"   # Type 'z proj' instead of 'cd ~/Dev/projects/proj'
 source <(fzf --zsh)         # Ctrl+R fuzzy history, Ctrl+T fuzzy file search
 
