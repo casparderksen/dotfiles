@@ -26,7 +26,7 @@ $ ./bootstrap.sh
 ### Bootstrap script (`bootstrap.sh`)
 
 Orchestrates a full machine setup end-to-end: installs Xcode CLI tools,
-Homebrew, all packages, stows dotfiles, installs runtimes, generates an SSH
+Homebrew, all packages, stows dotfiles, installs tmux plugins, installs runtimes, generates an SSH
 key, configures git identity and commit signing, and applies macOS defaults.
 Safe to re-run.
 
@@ -65,6 +65,18 @@ Helm. Respects per-project version files under `~/projects/`.
 
 - Context sensitive prompt showing project type and git status, when applicable. 
   See [https://starship.rs](https://starship.rs).
+
+### Tmux (`tmux/.config/tmux/tmux.conf`)
+
+- Mouse support, windows and panes numbered from 1, no Esc delay, true color, 50k lines scrollback
+- Vi copy mode, yank (`y`) copies to the macOS clipboard
+- Splits and new windows open in the current directory, `prefix r` reloads the config
+- Status bar and pane borders use the terminal's default and ANSI colors, so they follow light and dark mode.
+  A pane border line separates the panes from the status bar
+- [TPM](https://github.com/tmux-plugins/tpm) is installed via Homebrew. The bootstrap script installs the plugins
+  to `~/.local/share/tmux/plugins/`. Press `prefix I` to install plugins added later, `prefix U` to update them:
+  - [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect): `prefix C-s` saves sessions, `prefix C-r` restores them
+  - [tmux-continuum](https://github.com/tmux-plugins/tmux-continuum): saves every 15 minutes, restores the last save when tmux starts
 
 ### Git (`git/.config/git`)
 

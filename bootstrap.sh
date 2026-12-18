@@ -86,6 +86,21 @@ else
     warn "Dotfiles not found at $DOTFILES_DIR - skipping."
 fi
 
+# ── Tmux Plugins ──────────────────────────────────────────────────────────────
+#
+# See ~/.dotfiles/tmux/.config/tmux/tmux.conf (reads @plugin lines after stow)
+
+TPM_INSTALL="$(brew --prefix)/opt/tpm/share/tpm/bin/install_plugins"
+
+divider
+info "Installing tmux plugins..."
+
+if [[ -x "$TPM_INSTALL" ]]; then
+    "$TPM_INSTALL"
+else
+    warn "TPM not found at $TPM_INSTALL - add it to your Brewfile."
+fi
+
 # ── Runtimes ──────────────────────────────────────────────────────────────────
 #
 # See ~/.dotfiles/mise/.config/mise/config.toml  
