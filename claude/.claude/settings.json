@@ -176,6 +176,7 @@
   },
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
+  "idleCompaction": false,
   "showThinkingSummaries": true,
   "editorMode": "vim"
 }
