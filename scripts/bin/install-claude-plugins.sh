@@ -127,10 +127,11 @@ install_claude_skill casparderksen/skills hex-architecture
 install_claude_skill casparderksen/skills hex-architecture-review
 install_claude_skill casparderksen/skills software-design
 
-install_claude_skill casparderksen/skills database-migrations
 install_claude_skill casparderksen/skills java
 install_claude_skill casparderksen/skills java-code-quality-review
 install_claude_skill casparderksen/skills maven
+install_claude_skill casparderksen/skills database-migrations
+install_claude_skill casparderksen/skills emfactic
 
 install_claude_skill casparderksen/skills living-docs
 install_claude_skill casparderksen/skills contributing-docs
