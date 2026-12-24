@@ -143,8 +143,9 @@
       "allowWrite": [
         "/var/folders",
         "/tmp",
-        "~/.m2/repository",
         "~/.eclipse",
+        "~/.gradle",
+        "~/.m2/repository",
         "~/projects/**/.git/**",
         "~/projects/**/.git/worktrees/**",
         "~/projects/**/.claude/worktrees/**"
