@@ -101,45 +101,50 @@ disable_claude_plugin frontend-design
 divider
 info "Installing skills..."
 
-install_claude_skill() {
+# `add` installs or updates to the latest commit of the source, and records the skill in
+# ~/.agents/.skill-lock.json. `--symlink` is required: with one agent, the CLI copies by default.
+# `add` skips an unknown skill name, and falls back to a copy if a symlink fails, without an
+# error exit. So check each skill afterwards.
+install_claude_skills() {
   local pkg="$1"
-  local skill="$2"
-  installed=$(npx --yes skills@latest ls -g --json | jq -r --arg name "$skill" \
-      '.[] | select(.name == $name) | .name')
+  shift
+  info "Installing skills from ${pkg}: $*..."
+  npx --yes skills@latest add "${pkg}" -g -y --agent claude-code --symlink --skill "$@"
 
-  if [[ -n "$installed" ]]; then
-    info "Updating skill: ${skill}..."
-    npx --yes skills@latest update "${skill}" > /dev/null
-  else
-    info "Installing skill: ${pkg} ${skill}..."
-    npx --yes skills@latest add "${pkg}" -g -y --agent claude-code --skill "${skill}" > /dev/null
-  fi
+  local skill
+  for skill in "$@"; do
+    [[ -L "${HOME}/.claude/skills/${skill}" && \
+       "${HOME}/.claude/skills/${skill}" -ef "${HOME}/.agents/skills/${skill}" ]] \
+      || error "Skill not symlinked to ~/.agents/skills: ${skill}"
+    jq -e --arg name "$skill" --arg pkg "$pkg" '.skills[$name].source == $pkg' \
+        "${HOME}/.agents/.skill-lock.json" > /dev/null \
+      || error "Skill not in ~/.agents/.skill-lock.json with source ${pkg}: ${skill}"
+  done
 }
 
-install_claude_skill mattpocock/skills grill-me
-install_claude_skill mattpocock/skills grilling
-install_claude_skill mattpocock/skills handoff
-install_claude_skill mattpocock/skills teach
+install_claude_skills mattpocock/skills \
+    grill-me \
+    grilling \
+    handoff \
+    teach
 
-install_claude_skill casparderksen/skills adr-for-agents
-install_claude_skill casparderksen/skills adr-for-humans
-install_claude_skill casparderksen/skills hex-architecture
-install_claude_skill casparderksen/skills hex-architecture-review
-install_claude_skill casparderksen/skills software-design
-
-install_claude_skill casparderksen/skills java
-install_claude_skill casparderksen/skills java-code-quality-review
-install_claude_skill casparderksen/skills maven
-install_claude_skill casparderksen/skills database-migrations
-install_claude_skill casparderksen/skills emfatic
-
-install_claude_skill casparderksen/skills living-docs
-install_claude_skill casparderksen/skills contributing-docs
-install_claude_skill casparderksen/skills readme-docs
-install_claude_skill casparderksen/skills user-docs
-
-install_claude_skill casparderksen/skills glossary
-install_claude_skill casparderksen/skills requirements
+install_claude_skills casparderksen/skills \
+    adr-for-agents \
+    adr-for-humans \
+    hex-architecture \
+    hex-architecture-review \
+    software-design \
+    java \
+    java-code-quality-review \
+    maven \
+    database-migrations \
+    emfatic \
+    living-docs \
+    contributing-docs \
+    readme-docs \
+    user-docs \
+    glossary \
+    requirements
 
 
 # ── List installed plugins ────────────────────────────────────────────────────
