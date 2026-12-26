@@ -139,6 +139,8 @@ install_claude_skills casparderksen/skills \
     maven \
     database-migrations \
     emfatic \
+    sandbox \
+    worktree \
     living-docs \
     contributing-docs \
     readme-docs \
