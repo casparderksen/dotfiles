@@ -100,6 +100,9 @@ on top of the pre-bundled features.
 - [Claude Code](https://claude.ai/code) (requires subscription) is installed via Homebrew.
 - Claude Code settings (`.claude/settings.json`) are managed via Stow.
 - Run `~/bin/install-claude-plugins.sh` to install Claude plugins and skills
+- Known risk: the sandbox allows the Docker socket (`/var/run/docker.sock` and OrbStack's) for Testcontainers.
+  Any sandboxed command can use it to start a container that mounts the home directory or reaches any host,
+  which bypasses the sandbox's file, credential and network limits.
 
 ### Claude Code statusline
 
