@@ -33,7 +33,8 @@
       "Edit(~/.claude/memory/*)"
     ],
     "deny": [
-      "Bash(mvn *deploy*)",
+      "Bash(mvn deploy)",
+      "Bash(mvn deploy *)",
       "Bash(git clean:*)",
       "Bash(git push:*)",
       "Bash(git reset --hard:*)",
