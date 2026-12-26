@@ -33,7 +33,7 @@
       "Edit(~/.claude/memory/*)"
     ],
     "deny": [
-      "Bash(mvn deploy)",
+      "Bash(mvn *deploy*)",
       "Bash(git clean:*)",
       "Bash(git push:*)",
       "Bash(git reset --hard:*)",
@@ -61,8 +61,11 @@
       "Read(~/.npmrc)",
       "Read(~/.npm/**)",
       "Read(~/.pypirc)",
-      "Bash(sudo:*)",
-      "Bash(su:*)",
+      "Read(~/.zsh_history)",
+      "Read(~/.zsh_sessions/**)",
+      "Read(~/.bash_history)",
+      "Read(~/.viminfo)",
+      "Read(~/.lesshst)",
       "mcp__postgres__drop_*",
       "mcp__github__delete_*",
       "mcp__github__push_files",
@@ -93,18 +96,11 @@
     "frontend-design@claude-plugins-official": false,
     "skill-creator@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "caveman@caveman": true,
     "claude-md-management@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "jdtls-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
     "anthropic-agent-skills": {
       "source": {
         "source": "github",
@@ -119,8 +115,6 @@
     "allowUnsandboxedCommands": false,
     "network": {
       "allowedDomains": [
-        "api.anthropic.com",
-        "mcp-proxy.anthropic.com",
         "github.io",
         "api.github.com",
         "raw.githubusercontent.com",
@@ -131,7 +125,8 @@
         "repo.eclipse.org",
         "quarkus.io",
         "registry.npmjs.org",
-        "*.upstash.io"
+        "*.jetbrains.com",
+        "packages.jetbrains.team"
       ],
       "allowUnixSockets": [
         "/var/run/docker.sock",
@@ -142,32 +137,36 @@
     "filesystem": {
       "allowWrite": [
         "/var/folders",
-        "/tmp",
         "~/.eclipse",
         "~/.gradle",
         "~/.m2/repository",
-        "~/projects/**/.git/**",
-        "~/projects/**/.git/worktrees/**",
-        "~/projects/**/.claude/worktrees/**"
+        "~/.docker/buildx"
       ],
       "denyWrite": [
-        "./.env"
+        "./.env",
+        "~/.gradle/init.d",
+        "~/.gradle/init.gradle",
+        "~/.gradle/init.gradle.kts",
+        "~/.gradle/gradle.properties"
       ],
       "allowRead": [
         ".",
         "~/.claude"
       ]
-    }
+    },
+    "excludedCommands": [
+      "git branch",
+      "git branch -m *",
+      "git branch -d *",
+      "git branch --show-current",
+      "git branch --list *",
+      "git worktree remove *",
+      "mvn dependency:get *"
+    ]
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
   "modelSettings": {
-    "claude-opus-5": {
-      "effortLevel": "high"
-    },
-    "claude-sonnet-5": {
-      "effortLevel": "medium"
-    },
     "claude-opus-5-5": {
       "effortLevel": "high"
     },
