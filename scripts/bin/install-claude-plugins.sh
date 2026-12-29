@@ -142,10 +142,12 @@ install_claude_skills casparderksen/skills \
     sandbox \
     worktree \
     living-docs \
+    code-of-conduct \
     contributing-docs \
     readme-docs \
     user-docs \
     glossary \
+    product-vision \
     requirements
 
 
