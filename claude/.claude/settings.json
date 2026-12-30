@@ -42,7 +42,6 @@
       "Bash(git reset --hard:*)",
       "Bash(sudo:*)",
       "Bash(su:*)",
-      "Bash(curl:*)",
       "Bash(wget:*)",
       "Bash(ssh:*)",
       "Bash(rm -r:*)",
