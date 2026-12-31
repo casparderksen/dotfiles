@@ -129,26 +129,26 @@ install_claude_skills mattpocock/skills \
     teach
 
 install_claude_skills casparderksen/skills \
+    living-docs \
+    product-vision \
+    requirements \
+    glossary \
     adr-for-agents \
     adr-for-humans \
+    readme-docs \
+    contributing-docs \
+    user-docs \
+    code-of-conduct \
+    software-design \
     hex-architecture \
     hex-architecture-review \
-    software-design \
     java \
     java-code-quality-review \
     maven \
     database-migrations \
     emfatic \
     sandbox \
-    worktree \
-    living-docs \
-    code-of-conduct \
-    contributing-docs \
-    readme-docs \
-    user-docs \
-    glossary \
-    product-vision \
-    requirements
+    worktree
 
 
 # ── List installed plugins ────────────────────────────────────────────────────
