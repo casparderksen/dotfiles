@@ -22,8 +22,6 @@
       "mcp__github__get_pull_request",
       "mcp__github__list_issues",
       "mcp__github__list_pull_requests",
-      "mcp__github__create_issue",
-      "mcp__github__add_issue_comment",
       "mcp__postgres__query",
       "WebSearch",
       "WebFetch(domain:eclipse.dev)",
@@ -34,11 +32,20 @@
       "WebFetch(domain:linkml.io)",
       "Skill(*)"
     ],
+    "ask": [
+      "Bash(mvn dependency:get *)",
+      "mcp__github__create_issue",
+      "mcp__github__add_issue_comment"
+    ],
     "deny": [
       "Bash(mvn deploy)",
       "Bash(mvn deploy *)",
+      "Bash(mvn * deploy)",
+      "Bash(mvn * deploy *)",
       "Bash(git clean:*)",
       "Bash(git push:*)",
+      "Bash(git * push)",
+      "Bash(git * push *)",
       "Bash(git reset --hard:*)",
       "Bash(sudo:*)",
       "Bash(su:*)",
@@ -146,6 +153,7 @@
       ],
       "denyWrite": [
         "./.env",
+        "./.mvn",
         "~/.gradle/init.d",
         "~/.gradle/init.gradle",
         "~/.gradle/init.gradle.kts",
