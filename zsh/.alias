@@ -12,3 +12,7 @@ alias gs="git status -sb"
 alias gp="git push"
 alias gl="git pull --rebase"
 alias glog="git log --oneline --decorate --graph --all"
+
+# Java: switch the JDK for this shell session (mise)
+alias use-openjdk="mise shell java@openjdk-25"
+alias use-graalvm="mise shell java@graalvm-community-25"

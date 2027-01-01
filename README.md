@@ -55,11 +55,17 @@ Polyglot runtime version manager replacing `nvm`, `sdkman`, etc. Manages:
 Node.js, Java (OpenJDK), Maven, Python, Angular CLI, OpenTofu, kubectl, and
 Helm. Respects per-project version files under `~/projects/`.
 
+- OpenJDK is the default JDK. GraalVM Community is also installed for native builds.
+  To use it in a project, run `mise use java@graalvm-community-25` in the project directory.
+- The bootstrap script links both JDKs into `/Library/Java/JavaVirtualMachines`, so macOS tools
+  such as `/usr/libexec/java_home` and IntelliJ IDEA find them. The links follow patch upgrades.
+
 ### Shell — Zsh (`zsh/.zshrc`, `zsh/.alias`)
 
 - Mise activation, zoxide, fzf, autosuggestions, syntax highlighting
 - Starship prompt showing git, language versions, and container context
 - Aliases for `eza`, `bat`, and common git operations
+- `use-openjdk` and `use-graalvm` switch the JDK for the current shell session
 
 ### Starship prompt (`starship/.config/starship.toml`)
 

@@ -111,13 +111,22 @@ info "Installing mise tools..."
 eval "$(mise activate bash)"
 mise install
 
-JVM_LINK=/Library/Java/JavaVirtualMachines/openjdk.jdk
-if [[ ! -L "$JVM_LINK" ]]; then
-    info "Creating symlink to JVM for macOS integration"
-    sudo ln -sfn $JAVA_HOME $JVM_LINK
-else
-    info "Symlink to JVM already exists - skipping."
-fi
+MISE_JAVA_DIR="${MISE_DATA_DIR:-$HOME/.local/share/mise}/installs/java"
+
+# Link a mise-managed JDK into /Library/Java/JavaVirtualMachines for macOS integration.
+link_jvm() {  # <jdk name> <mise version alias>
+    local link="/Library/Java/JavaVirtualMachines/$1.jdk"
+    local target="$MISE_JAVA_DIR/$2"
+    if [[ "$(readlink "$link")" != "$target" ]]; then
+        info "Linking $link -> $target"
+        sudo ln -sfn "$target" "$link"
+    else
+        info "$link already up to date - skipping."
+    fi
+}
+
+link_jvm openjdk           openjdk-25
+link_jvm graalvm-community graalvm-community-25
 
 # ── macOS Defaults ────────────────────────────────────────────────────────────
 #
